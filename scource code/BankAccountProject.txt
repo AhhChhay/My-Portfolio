@@ -1,0 +1,173 @@
+#include<iostream>
+#include<string>
+#include <cstdlib>
+using namespace std;
+// class
+class BankAccount{
+	// Encapsulation (Private Varaibles)
+	protected:
+		int accountNumber;
+		string accountName;
+		double accountBalance;
+		
+		public: // Defaul Constructor
+			BankAccount(){
+				accountNumber = 0;
+				accountName = "Unknow";
+				accountBalance = 0.0;
+			}
+			// Parameterized Contructor
+			BankAccount(int accNumber, string accName, double accBalance){
+			    this->accountNumber = accNumber;
+			    this->accountName = accName;
+			    this->accountBalance = accBalance;
+			}
+			
+			// Setters
+			void setAccountNumber(int accNumber){
+				accountNumber = accNumber;
+			}
+			
+			void setAccountName(string accName){
+				accountName = accName;
+			}
+			
+			void setAccountBalance(double accBalance){
+				accountBalance = accBalance;
+			}
+			
+			// Getters
+			int getAccountNumber(){
+				return accountNumber;
+			}
+			string getAcountName(){
+				return accountName;
+			}
+			double getAcountBalance(){
+				return accountBalance;
+			}
+			
+			// Methods
+			void deposit(double amount){ // Method Dak Luy
+				if(amount >= 0){
+					accountBalance = accountBalance + amount;
+					cout<<"\n Deposit Successfully...!!!"<<endl;
+				}else{
+					cout<<"\n Deposit Fail...!!!"<<endl;
+				}
+			}
+			void withdraw(double amount){ // Method Dok Luy
+				if(amount <= accountBalance ){
+					accountBalance = accountBalance - amount;
+					cout<<"\n Withdraw Successfully...!!!"<<endl;
+				}else{
+					cout<<"\n Insufficient  Balance...!!!"<<endl;
+				}
+			}
+			// show information
+			void showInfo(){
+				cout<<"\n Bank Number : "<<accountNumber<<endl;
+				cout<<" Bank Ower Name : "<<accountName<<endl;
+				cout<<" Balance : "<<accountBalance<<"$"<<endl<<endl;
+			}
+};
+// Inheritance Class for Saving Account
+class SavingsAccount : public BankAccount{
+	private:
+		double interestRate;
+
+	public:
+		SavingsAccount(int accNumber, string accName, double balance, double rate)
+			: BankAccount(accNumber, accName, balance){
+				interestRate = rate;
+		}
+
+		void addInterest(){
+			double interest = accountBalance * interestRate;
+			accountBalance += interest;
+			cout << "\nInterest added: " << interest << "$\n";
+		}
+
+		void showInfo(){
+			BankAccount:showInfo();
+			cout << "Type: Savings Account\n";
+			cout << "Interest Rate: " << interestRate << endl;
+		}
+};
+int main(){
+	// Varaibles
+	int number;
+	string name;
+	int choice;
+	
+	// Create a Object
+	BankAccount acc1;
+	
+	// Input Accout and Full name
+	cout<<"\n Enter Your Account Number : ";
+	cin>>number;
+	cin.ignore(); // clear buffer
+	cout<<"\n Enter Your Full Name : ";
+	getline(cin,name);
+	
+	// Setting Value into class
+	acc1.setAccountNumber(number);
+	acc1.setAccountName(name);
+	system("cls");
+	
+	// Main Menu
+	do{
+		cout<<"\n How can i help you today???"<<endl;
+		cout<<"\n 1. Check Balance Of My Acccount."<<endl;
+		cout<<" 2. Deposit Money into My Acccount."<<endl;
+		cout<<" 3. Withdraw Money from My Acccount."<<endl;
+		cout<<" 0. Exit."<<endl;
+		cout<<"\n Enter Your Choice : ";
+		cin>>choice;
+		system("cls");
+		// Switch Condition
+		switch(choice){
+			case 1:
+				// Show all information
+				acc1.showInfo();
+				system("pause");
+				system("cls");
+				break;
+		
+			case 2:
+				// Using Deposit Method
+				double d_amount;
+				cout<<"\n How much Money that you want to Deposit???"<<endl;
+				cout<<" Your Balance Now : "<<acc1.getAcountBalance()<<"$"<<endl;
+				cout<<" Input Here : ";
+				cin>>d_amount;
+				acc1.deposit(d_amount);
+				cout<<"\n Your Balance Now : "<<acc1.getAcountBalance()<<"$"<<endl<<endl;
+				system("pause");
+				system("cls");
+				break;
+				
+			case 3:
+				// Using Withdraw Method
+				double w_amount;
+				cout<<"\n How much Money that your want to Withdraw???"<<endl;
+				cout<<" Your Balance Now : "<<acc1.getAcountBalance()<<"$"<<endl;
+				cout<<" Input Here : ";
+				cin>>w_amount;
+				acc1.withdraw(w_amount);
+				cout<<"\n Your Balance Now : "<<acc1.getAcountBalance()<<"$"<<endl<<endl;
+				system("pause");
+				system("cls");
+				break;
+				
+			case 0:
+				// Exit program
+                cout<<"\n Exiting program...\n";
+                break;
+                
+            default:
+                cout<<"\n Invalid choice.\n";
+        }
+	}while(choice != 0);
+	return 0;
+}
